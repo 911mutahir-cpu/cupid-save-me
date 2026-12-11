@@ -12,6 +12,23 @@ function love.load()
   for i = 0, 3 do
     fire.quads[i + 1] = love.graphics.newQuad(i * 16, 0, 16, 16, fire.image)
   end
+  math.randomseed(os.time());
+
+  grid = {}
+  isp = {}
+
+  for i = 0,16 do
+
+    grid[i] = {}
+    grid[i].x = math.random(0,7)
+    grid[i].y = math.random(0,7)
+    while isp[grid[i]] == 1 do
+      grid[i].x = math.random(0,7)
+      grid[i].y = math.random(0,7)
+    end
+    isp[grid[i]] = 1;
+  end
+
 
 
 
@@ -26,8 +43,9 @@ function gethouse(y,x)
 end
 function callfire(y,x)
   frame = math.floor(fire.time * fire.fps) % #fire.quads + 1
+  love.graphics.setColor(1,1,1,0.7)
   love.graphics.draw(fire.image, fire.quads[frame], x*78 +15, y*78 - 10, 0, 3, 3)
-
+  love.graphics.setColor(1,1,1,1)
 end
 
 -- local house = love.graphics.newImage("sprites/house.png")
@@ -42,14 +60,13 @@ function love.update(dt)
 
 end
 
+
+
 function love.draw()
   love.graphics.draw(backdrop,0,0,0,19.4,19.4)
-  gethouse(0,1)
-  gethouse(1,1)
-  gethouse(3,1)
-  callfire(0,1)
-  callfire(1,1)
-  callfire(3,1)
+  for i = 0,16 do
+    gethouse(grid[i].y,grid[i].x)
+  end
 
 end
 
