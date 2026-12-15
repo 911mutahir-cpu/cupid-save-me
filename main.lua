@@ -1,4 +1,4 @@
--- require("backdrop")
+ -- require("backdrop")
 -- require("GetHouse")
 function love.load()
   house = love.graphics.newImage("sprites/house.png")
