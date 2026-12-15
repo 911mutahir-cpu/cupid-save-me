@@ -12,6 +12,19 @@ function love.load()
   for i = 0, 3 do
     fire.quads[i + 1] = love.graphics.newQuad(i * 16, 0, 16, 16, fire.image)
   end
+
+  saver = { img = love.graphics.newImage("sprites/saver.png"), quads = {}, fps = 8, time = 0 }
+  saver.img:setFilter("nearest", "nearest")
+  for i = 0, 1 do
+    saver.quads[i + 1] = love.graphics.newQuad(i * 32, 0, 32, 32, saver.img)
+  end
+  saver.time = 0;
+
+
+
+  saver.x = 0;
+  saver.y = 0;
+
   math.randomseed(os.time());
 
   grid = {}
@@ -41,6 +54,28 @@ function gethouse(y,x)
       -- love.graphics.circle("fill", 0, 0, 100)
   -- end
 end
+
+
+function love.keypressed(key)
+  -- print(key)
+
+  if key == 'right' and saver.time <= 0 then
+    saver.x = saver.x + 77.5
+  end
+  if key == 'left' and saver.time <= 0 then
+    saver.x = saver.x - 77.5
+  end
+  if key == 'up' and saver.time <= 0 then
+    saver.y = saver.y - 77.5
+  end
+  if key == 'down' and saver.time <= 0 then
+    saver.y = saver.y + 77.5
+  end
+  if key == 'space' and saver.time <= 0 then
+    saver.time = 5
+  end
+end
+
 function callfire(y,x)
   frame = math.floor(fire.time * fire.fps) % #fire.quads + 1
   love.graphics.setColor(1,1,1,0.7)
@@ -48,25 +83,37 @@ function callfire(y,x)
   love.graphics.setColor(1,1,1,1)
 end
 
--- local house = love.graphics.newImage("sprites/house.png")
--- house:setFilter("nearest", "nearest") -- keeps the pixels sharp when the image is scaled
-
--- in love.draw():
--- love.graphics.draw(house, 100, 100, 0, 4, 4) -- x, y, rotation, scale x, scale y
-
 
 function love.update(dt)
   fire.time = fire.time + dt
+  saver.time = saver.time - 10*dt
 
 end
+
 
 
 
 function love.draw()
   love.graphics.draw(backdrop,0,0,0,19.4,19.4)
   for i = 0,16 do
-    gethouse(grid[i].y,grid[i].x)
+    if grid[i].isdestroyed ~= 1 then
+      gethouse(grid[i].y,grid[i].x)
+      if grid[i].isonfire == 1 then
+        callfire(grid.x,grid.y)
+      end
+      
+
+    end
   end
+-- in love.draw():
+-- local frame = math.floor(saver.time * saver.fps) % #saver.quads + 1
+  frame = 1
+  if saver.time > 0 then
+    frame= 2
+  end
+
+  love.graphics.draw(saver.img, saver.quads[frame], saver.x, saver.y, 0, 4.3, 4.3)
+
 
 end
 
